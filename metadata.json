@@ -1,0 +1,5 @@
+{
+  "name": "Synapse: AI-Native Editor",
+  "description": "A professional, real-time text and code editor powered by Gemini 2.5 Flash. Features smart autocomplete, code refactoring, sentiment analysis, and content-to-image visualization. No simulations.",
+  "requestFramePermissions": []
+}

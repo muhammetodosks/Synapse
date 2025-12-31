@@ -1,0 +1,78 @@
+
+<main class="flex h-screen w-screen bg-[#1e1e1e] text-[#d4d4d4] overflow-hidden">
+  
+  <!-- Left Panel: Editor -->
+  <section class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Toolbar -->
+    <header class="h-14 bg-[#252526] border-b border-[#1e1e1e] flex items-center px-4 gap-3 select-none shadow-md z-10">
+      
+      <!-- Brand -->
+      <div class="font-bold tracking-tight text-gray-100 flex items-center gap-2 mr-4">
+        <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </div>
+        <span class="hidden sm:inline">SYNAPSE</span>
+      </div>
+
+      <!-- File Operations -->
+      <div class="flex items-center gap-2 border-r border-gray-600 pr-4 mr-2">
+        <label class="cursor-pointer flex items-center gap-2 px-3 py-1.5 rounded bg-[#3c3c3c] hover:bg-[#505050] text-xs text-white transition-colors">
+            <input type="file" class="hidden" (change)="onFileSelected($event)" accept=".js,.ts,.html,.css,.json,.txt,.md,.py,.java,.c,.cpp">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+            Open File
+        </label>
+      </div>
+
+      <!-- AI Tools -->
+      <button 
+        (click)="onFixCode()"
+        [disabled]="isProcessing()"
+        class="flex items-center gap-2 px-3 py-1.5 rounded bg-blue-600/20 hover:bg-blue-600/40 text-blue-200 border border-blue-600/30 text-xs transition-colors disabled:opacity-50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+        Fix Code
+      </button>
+
+      <button 
+        (click)="onSmartContinue()"
+        [disabled]="isProcessing()"
+        class="flex items-center gap-2 px-3 py-1.5 rounded hover:bg-[#3e3e42] text-xs transition-colors disabled:opacity-50"
+        title="Complete Code">
+        <span class="text-yellow-400">✨</span> Continue
+      </button>
+
+      <button 
+        (click)="onAnalyze()"
+        [disabled]="isProcessing()"
+        class="flex items-center gap-2 px-3 py-1.5 rounded hover:bg-[#3e3e42] text-xs transition-colors disabled:opacity-50"
+        title="Review Code">
+        <span class="text-green-400">🔍</span> Review
+      </button>
+
+      <div class="hidden md:flex ml-auto text-xs text-gray-500 font-mono">
+        Ln {{ getLineCount() }}, Col {{ content().length }}
+      </div>
+    </header>
+
+    <!-- Text Area -->
+    <div class="flex-1 relative group bg-[#1e1e1e]">
+      <textarea 
+        [ngModel]="content()"
+        (ngModelChange)="content.set($event)"
+        class="w-full h-full bg-[#1e1e1e] text-[#d4d4d4] p-4 resize-none focus:outline-none editor-font text-sm leading-6 border-none"
+        spellcheck="false"
+        placeholder="// Paste code or open a file..."
+      ></textarea>
+    </div>
+  </section>
+
+  <!-- Right Panel: AI Sidebar -->
+  <aside class="w-[350px] md:w-[400px] flex-shrink-0 z-10 shadow-2xl border-l border-black">
+    <app-synapse-sidebar 
+      [messages]="messages()"
+      [isProcessing]="isProcessing()"
+      (chatRequest)="onChatRequest($event)"
+    />
+  </aside>
+
+</main>
